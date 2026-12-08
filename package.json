@@ -1,0 +1,8 @@
+{
+  "name": "bookshop",
+  "private": true,
+  "workspaces": ["apps/*", "packages/*"],
+  "scripts": {
+    "test": "npm test --workspaces --if-present"
+  }
+}

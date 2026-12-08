@@ -1,0 +1,11 @@
+{
+  "name": "@bookshop/api",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "@bookshop/shared": "1.0.0",
+    "express": "^5.1.0",
+    "pg": "^8.16.0",
+    "redis": "^5.8.0"
+  }
+}

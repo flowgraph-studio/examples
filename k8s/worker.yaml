@@ -1,0 +1,43 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: worker
+  labels:
+    app: worker
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: worker
+  template:
+    metadata:
+      labels:
+        app: worker
+    spec:
+      containers:
+        - name: worker
+          image: ghcr.io/example/bookshop-worker:1.0.0
+          envFrom:
+            - configMapRef:
+                name: shop-config
+            - secretRef:
+                name: shop-secrets
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: stock-report
+spec:
+  schedule: "0 6 * * *"
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          restartPolicy: OnFailure
+          containers:
+            - name: stock-report
+              image: ghcr.io/example/bookshop-worker:1.0.0
+              args: ["stock-report"]
+              envFrom:
+                - configMapRef:
+                    name: shop-config

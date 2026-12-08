@@ -1,0 +1,10 @@
+{
+  "name": "@bookshop/worker",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "@bookshop/shared": "1.0.0",
+    "pg": "^8.16.0",
+    "nodemailer": "^7.0.0"
+  }
+}

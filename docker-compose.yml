@@ -1,0 +1,58 @@
+services:
+  web:
+    build: ./apps/web
+    ports:
+      - "3000:3000"
+    environment:
+      API_URL: http://api:4000
+    depends_on:
+      - api
+
+  api:
+    build: ./apps/api
+    ports:
+      - "4000:4000"
+    environment:
+      DATABASE_URL: postgres://shop:shop@db:5432/shop
+      REDIS_URL: redis://cache:6379
+      QUEUE_URL: amqp://queue:5672
+    depends_on:
+      - db
+      - cache
+      - queue
+
+  worker:
+    build: ./apps/worker
+    environment:
+      DATABASE_URL: postgres://shop:shop@db:5432/shop
+      QUEUE_URL: amqp://queue:5672
+      SMTP_HOST: mail
+    depends_on:
+      - db
+      - queue
+      - mail
+
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: shop
+      POSTGRES_PASSWORD: shop
+      POSTGRES_DB: shop
+    volumes:
+      - db-data:/var/lib/postgresql/data
+
+  cache:
+    image: redis:8
+
+  queue:
+    image: rabbitmq:4-management
+    ports:
+      - "15672:15672"
+
+  mail:
+    image: axllent/mailpit
+    ports:
+      - "8025:8025"
+
+volumes:
+  db-data:
